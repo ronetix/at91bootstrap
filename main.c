@@ -146,15 +146,6 @@ int main(void)
 	image.dest -= sizeof(at91_secure_header_t);
 #endif
 
-#ifdef CONFIG_GPIO_TEST
-	ret = board_gpio_test();
-	if (ret)
-	{
-		dbg_info("halt\n");
-		while (1);
-	}
-#endif
-
 	/* test destination memory */
 	ret = mem_test((uint8_t *)JUMP_ADDR, IMG_SIZE);
 	if (ret)
